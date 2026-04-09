@@ -1,0 +1,7 @@
+{
+  "name": "gbc-analytics-dashboard-mvp",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}
