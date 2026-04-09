@@ -1,39 +1,78 @@
 # Тестовое задание — AI Tools Specialist
 
-Построй мини-дашборд заказов. Используй Claude Code CLI (или другой AI-инструмент).
+Мини-дашборд заказов с полным потоком:
 
-## Что нужно сделать
+`mock_orders.json -> RetailCRM -> Supabase -> dashboard -> Telegram alert`
 
-### Шаг 1: Создай аккаунты (всё бесплатно)
+## Что реализовано
 
-- [RetailCRM](https://www.retailcrm.ru/) — демо-аккаунт
-- [Supabase](https://supabase.com/) — бесплатный проект
-- [Vercel](https://vercel.com/) — бесплатный аккаунт
-- [Telegram Bot](https://t.me/BotFather) — создай бота
+- импорт 50 тестовых заказов в RetailCRM через API
+- синк заказов из RetailCRM в Supabase
+- статический dashboard для Vercel на данных из Supabase
+- Telegram-уведомления по заказам дороже 50 000
 
-### Шаг 2: Загрузи заказы в RetailCRM
+## Структура
 
-В репо есть `mock_orders.json` — 50 тестовых заказов. Загрузи их в свой RetailCRM через API.
+- `mock_orders.json` — тестовые заказы
+- `scripts/bootstrap_supabase.py` — создаёт таблицу `orders` и policy для dashboard
+- `scripts/import_mock_orders.py` — загружает mock-заказы в RetailCRM
+- `scripts/sync_retailcrm_to_supabase.py` — синкает заказы в Supabase и отправляет Telegram alert
+- `index.html`, `app.js`, `styles.css` — мини-дашборд
 
-### Шаг 3: RetailCRM → Supabase
+## Настройка
 
-Напиши скрипт который забирает заказы из RetailCRM API и кладёт в Supabase.
+Создайте `.env.local` по образцу `.env.example`.
 
-### Шаг 4: Дашборд
+Обязательные переменные:
 
-Сделай веб-страницу с графиком заказов (данные из Supabase). Задеплой на Vercel.
+```env
+RETAILCRM_BASE_URL=
+RETAILCRM_API_KEY=
+RETAILCRM_SITE_CODE=
 
-### Шаг 5: Telegram-бот
+SUPABASE_URL=
+SUPABASE_PUBLISHABLE_KEY=
+SUPABASE_SECRET_KEY=
+SUPABASE_PERSONAL_ACCESS_TOKEN=
+SUPABASE_PROJECT_REF=
 
-Настрой уведомление в Telegram когда в RetailCRM появляется заказ на сумму больше 50,000 ₸.
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_CHAT_ID=
+```
 
-## Результат
+## Запуск
 
-- Ссылка на работающий дашборд (Vercel)
-- Ссылка на GitHub-репо с кодом
-- Скриншот уведомления из Telegram
-- В README репо опиши: какие промпты давал Claude Code, где застрял, как решил
+```bash
+python scripts/bootstrap_supabase.py
+python scripts/import_mock_orders.py
+python scripts/sync_retailcrm_to_supabase.py
+```
 
-## Как сдать
+После этого dashboard можно открыть локально или задеплоить на Vercel.
 
-Отправь результат в Telegram: @DmitriyKrasnikov
+## Что сдавать
+
+- ссылка на dashboard
+- ссылка на GitHub-репозиторий
+- скриншот Telegram-уведомления
+
+## Какие промпты давал AI
+
+Использовал AI как ускоритель для:
+
+- проектирования минимальной архитектуры тестового
+- выбора короткого стека без лишней инфраструктуры
+- сборки Python-скриптов для RetailCRM/Supabase
+- упаковки статического dashboard под быстрый деплой на Vercel
+
+## Где были узкие места
+
+- у mock-данных `orderType=eshop-individual`, а в живом RetailCRM demo-аккаунте доступен код `main`
+- для Supabase в новой панели нужно использовать `publishable` и `secret` keys, а не legacy-ключи
+- чтобы dashboard читал данные с клиента, пришлось отдельно включить policy на публичный `select`
+
+## Как решил
+
+- при импорте заказы нормализуются под реальные справочники RetailCRM
+- таблица `orders` и policy создаются отдельным bootstrap-скриптом
+- Telegram alert отправляется после синка и помечается в Supabase, чтобы не было дублей

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orders Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">RetailCRM → Supabase → Telegram</p>
+          <h1>Mini dashboard заказов</h1>
+          <p class="lead">
+            Живые данные из Supabase после синка заказов из RetailCRM. Дашборд показывает
+            динамику заказов, выручку и последние заказы.
+          </p>
+        </div>
+      </section>
+
+      <section class="stats" id="stats"></section>
+
+      <section class="charts">
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Заказы по дням</h2>
+          </div>
+          <canvas id="ordersChart"></canvas>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Источники</h2>
+          </div>
+          <canvas id="sourceChart"></canvas>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Последние заказы</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Номер</th>
+                <th>Клиент</th>
+                <th>Сумма</th>
+                <th>Статус</th>
+                <th>Дата</th>
+              </tr>
+            </thead>
+            <tbody id="ordersBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
